@@ -3,15 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Bockrich — Рыболовный low-poly пак для Unity и WebGL</title>
-  <meta name="description" content="Stylized low-poly 3D-ассеты для Unity 6 URP и WebGL: рыбы с 5-костным скелетом, удочки с Empty LineAttach и приманки на едином атласе 1024 px." />
+  <title>Bockrich | Low-poly модели для игры про рыбалку</title>
+  <meta name="description" content="Стилизованные low-poly 3D-модели для Unity URP и WebGL: рыбы со скелетом на 5 костей, удочки с точкой LineAttach и приманки на одной палитре 1024 px." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23241e18'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%232c5b43'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=JetBrains+Mono:wght@400;500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      /* Matched to the real sunlit linen sweep of our Cycles scenes (#e8e1d5 / #f3eee5) */
       --bg: #f3eee5;
       --surface: #faf7f2;
       --raised: #e8e0d3;
@@ -51,15 +50,12 @@
       padding: 0 32px;
     }
 
-    /* ------------------------------------------------------------
-       Quiet Top Bar — transparent over the sunlit diorama sky
-    ------------------------------------------------------------ */
     .topbar {
       position: fixed;
       inset: 0 0 auto 0;
       z-index: 30;
       height: 64px;
-      background: rgba(243, 238, 229, 0.78);
+      background: rgba(243, 238, 229, 0.80);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--hairline);
     }
@@ -109,17 +105,12 @@
     .btn-primary:hover { background: #393027; }
 
     .btn-secondary {
-      background: rgba(250, 247, 242, 0.76);
+      background: rgba(250, 247, 242, 0.78);
       border-color: var(--hairline-strong);
       color: var(--ink);
     }
     .btn-secondary:hover { background: var(--surface); }
 
-    /* ------------------------------------------------------------
-       Full-Bleed Scene Hero (unslop: quiet editorial header band in
-       calm sunlit linen air ABOVE the full-width diorama — zero text
-       overlapping the dock, rods, or fish!)
-    ------------------------------------------------------------ */
     .hero-scene {
       position: relative;
       padding-top: 64px;
@@ -195,16 +186,8 @@
       mask-image: linear-gradient(to bottom, transparent 0%, #000 14%, #000 84%, transparent 100%);
     }
 
-    /* ------------------------------------------------------------
-       Sections — calm generous rhythm, zero cluttered frames
-    ------------------------------------------------------------ */
-    .section {
-      padding: 72px 0;
-    }
-
-    .section-divider {
-      border-top: 1px solid var(--hairline);
-    }
+    .section { padding: 72px 0; }
+    .section-divider { border-top: 1px solid var(--hairline); }
 
     .section-head {
       display: flex;
@@ -230,9 +213,6 @@
       color: var(--ink-2);
     }
 
-    /* ------------------------------------------------------------
-       Editorial Studio Gallery — full-bleed photographs, no card boxes!
-    ------------------------------------------------------------ */
     .gallery-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -263,9 +243,7 @@
       transition: opacity 160ms var(--ease);
     }
 
-    .plate-img-wrap:hover img {
-      opacity: 0.94;
-    }
+    .plate-img-wrap:hover img { opacity: 0.94; }
 
     .plate-caption {
       display: flex;
@@ -275,21 +253,9 @@
       padding: 0 2px;
     }
 
-    .plate-title {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--ink);
-    }
+    .plate-title { font-size: 14px; font-weight: 500; color: var(--ink); }
+    .plate-meta { font-family: var(--font-mono); font-size: 12px; color: var(--ink-3); }
 
-    .plate-meta {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--ink-3);
-    }
-
-    /* ------------------------------------------------------------
-       Interactive 3D Inspector — quiet studio workbench
-    ------------------------------------------------------------ */
     .workbench {
       display: grid;
       grid-template-columns: 248px 1fr;
@@ -316,11 +282,7 @@
 
     .sidebar-label:first-child { margin-top: 4px; }
 
-    .asset-list {
-      display: flex;
-      flex-direction: column;
-      gap: 2px;
-    }
+    .asset-list { display: flex; flex-direction: column; gap: 2px; }
 
     .asset-row {
       width: 100%;
@@ -338,10 +300,7 @@
       transition: background-color 140ms var(--ease), color 140ms var(--ease);
     }
 
-    .asset-row:hover {
-      background: rgba(232, 224, 211, 0.55);
-      color: var(--ink);
-    }
+    .asset-row:hover { background: rgba(232, 224, 211, 0.55); color: var(--ink); }
 
     .asset-row.is-active {
       background: var(--raised);
@@ -368,13 +327,7 @@
       overflow: hidden;
     }
 
-    #three-canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-      cursor: grab;
-    }
-
+    #three-canvas { width: 100%; height: 100%; display: block; cursor: grab; }
     #three-canvas:active { cursor: grabbing; }
 
     .viewport-toolbar {
@@ -446,9 +399,6 @@
     .stat-label { font-size: 12px; color: var(--ink-3); margin-bottom: 4px; }
     .stat-val { font-family: var(--font-mono); font-size: 14px; font-weight: 500; font-variant-numeric: tabular-nums; }
 
-    /* ------------------------------------------------------------
-       Technical Specification — clean open ledger (no nested boxes!)
-    ------------------------------------------------------------ */
     .spec-layout {
       display: grid;
       grid-template-columns: 1.6fr 1fr;
@@ -456,11 +406,7 @@
       align-items: start;
     }
 
-    .spec-table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-    }
+    .spec-table { width: 100%; border-collapse: collapse; font-size: 14px; }
 
     .spec-table th {
       text-align: left;
@@ -486,11 +432,7 @@
     .spec-table td:first-child { color: var(--ink); font-weight: 500; }
     .ok-num { color: var(--accent); font-weight: 500; }
 
-    .palette-block {
-      display: flex;
-      flex-direction: column;
-      gap: 16px;
-    }
+    .palette-block { display: flex; flex-direction: column; gap: 16px; }
 
     .palette-img {
       width: 192px;
@@ -511,10 +453,7 @@
       color: var(--ink-2);
     }
 
-    .notes-list li {
-      padding-left: 16px;
-      position: relative;
-    }
+    .notes-list li { padding-left: 16px; position: relative; }
 
     .notes-list li::before {
       content: "";
@@ -527,7 +466,6 @@
       background: var(--accent);
     }
 
-    /* Lightbox */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -541,7 +479,6 @@
     .lightbox.is-open { display: flex; }
     .lightbox img { max-width: min(1440px, 94vw); max-height: 90vh; border-radius: 10px; }
 
-    /* Footer */
     .footer {
       border-top: 1px solid var(--hairline);
       padding: 32px 0 48px;
@@ -577,57 +514,55 @@
       <a href="#" class="brand">Bockrich</a>
       <nav class="nav-links" aria-label="Разделы">
         <a href="#plates">Рендеры</a>
-        <a href="#inspector">3D-инспектор</a>
-        <a href="#specs">Спецификация</a>
+        <a href="#inspector">Просмотр в 3D</a>
+        <a href="#specs">Параметры</a>
       </nav>
       <a href="#inspector" class="btn btn-sm btn-primary">Покрутить в 3D</a>
     </div>
   </header>
 
   <main>
-    <!-- Full-bleed Cycles Diorama Hero — text sits cleanly in sunlit linen air above the dock -->
     <section class="hero-scene">
       <div class="container">
         <div class="hero-header">
           <div>
-            <h1>Рыболовный <span style="white-space:nowrap;">low-poly</span> пак для Unity</h1>
+            <h1><span style="white-space:nowrap;">Low-poly</span> модели для игры про рыбалку</h1>
           </div>
           <div class="hero-right">
             <p class="hero-sub">
-              Восемь игровых моделей на одной палитре 1024 px: три вида рыб со скелетом на пять костей, две удочки с точкой LineAttach и три приманки.
+              Собрал небольшой игровой набор под Unity URP и WebGL. Внутри три вида рыб со скелетом на 5 костей, две удочки с точкой LineAttach и три приманки на одной палитре 1024 px.
             </p>
             <div class="hero-actions">
-              <a href="#inspector" class="btn btn-lg btn-primary">Открыть 3D-инспектор</a>
-              <a href="#plates" class="btn btn-lg btn-secondary">Листы для Kwork</a>
+              <a href="#inspector" class="btn btn-lg btn-primary">Покрутить в 3D</a>
+              <a href="#plates" class="btn btn-lg btn-secondary">Посмотреть рендеры</a>
             </div>
             <div class="hero-signature" id="hero-signature">
-              8 моделей · 192–944 tris · 1 материал URP · FBX / .blend / GLB
+              8 моделей · 192-944 tris · 1 материал URP · FBX, .blend, GLB
             </div>
           </div>
         </div>
       </div>
       <div class="hero-stage">
-        <img class="hero-bg" src="assets/scene_01_diorama.png" alt="Low-poly диорама деревянного причала на воде с рыбами, удочками и снастями" />
+        <img class="hero-bg" src="assets/scene_01_diorama.png" alt="Low-poly сцена деревянного причала на воде с рыбами, удочками и снастями" />
       </div>
     </section>
 
-    <!-- Editorial Full-Bleed Plates (Kwork Cards) -->
     <section id="plates" class="section">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2 class="section-title">Студийные листы портфолио</h2>
-            <p class="section-desc">Готовые карточки 1600 × 1000 px для загрузки на Kwork — кликните по кадру для просмотра в полный размер</p>
+            <h2 class="section-title">Рендеры пака</h2>
+            <p class="section-desc">Нажмите на любую картинку, чтобы открыть ее в полном размере</p>
           </div>
         </div>
 
         <div class="gallery-grid">
           <figure class="plate" style="margin:0;">
             <a href="kwork_cards/01_pack_cover.png" class="plate-img-wrap" data-lightbox>
-              <img src="kwork_cards/01_pack_cover.png" alt="Диорама рыболовного low-poly пака на деревянном причале" />
+              <img src="kwork_cards/01_pack_cover.png" alt="Общая сцена рыболовного low-poly пака на деревянном причале" />
             </a>
             <figcaption class="plate-caption">
-              <span class="plate-title">Обложка пака — причал и все 8 моделей</span>
+              <span class="plate-title">Общая сцена с причалом и всеми 8 моделями</span>
               <span class="plate-meta">01_pack_cover.png</span>
             </figcaption>
           </figure>
@@ -637,17 +572,17 @@
               <img src="kwork_cards/02_fish_trio.png" alt="Три вида рыб со скелетом: окунь, щука и карп" />
             </a>
             <figcaption class="plate-caption">
-              <span class="plate-title">Рыбы со скелетом — окунь, щука, карп</span>
+              <span class="plate-title">Три вида рыб: окунь, щука и карп</span>
               <span class="plate-meta">02_fish_trio.png</span>
             </figcaption>
           </figure>
 
           <figure class="plate" style="margin:0;">
             <a href="kwork_cards/03_topology_and_rig.png" class="plate-img-wrap" data-lightbox>
-              <img src="kwork_cards/03_topology_and_rig.png" alt="Чистая quad-сетка и 5-костный скелет окуня в S-изгибе" />
+              <img src="kwork_cards/03_topology_and_rig.png" alt="Чистая quad-сетка и скелет окуня на 5 костей в изгибе" />
             </a>
             <figcaption class="plate-caption">
-              <span class="plate-title">Топология quad-лупов и 5-костный риг</span>
+              <span class="plate-title">Чистая quad-сетка и скелет на 5 костей</span>
               <span class="plate-meta">03_topology_and_rig.png</span>
             </figcaption>
           </figure>
@@ -657,7 +592,7 @@
               <img src="kwork_cards/04_rods_and_tackle.png" alt="Спиннинг с катушкой, бамбуковая удочка, поплавок, воблер и блесна на деревянных досках" />
             </a>
             <figcaption class="plate-caption">
-              <span class="plate-title">Удочки с LineAttach и снасти крупным планом</span>
+              <span class="plate-title">Удочки с LineAttach, поплавок, воблер и блесна</span>
               <span class="plate-meta">04_rods_and_tackle.png</span>
             </figcaption>
           </figure>
@@ -665,13 +600,12 @@
       </div>
     </section>
 
-    <!-- Interactive 3D Inspector -->
     <section id="inspector" class="section section-divider">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2 class="section-title">Интерактивный 3D-инспектор</h2>
-            <p class="section-desc">Реальные GLB-модели из Blender: проверьте сетку, анимацию плавания и пустышку LineAttach прямо в браузере</p>
+            <h2 class="section-title">Просмотр моделей в 3D</h2>
+            <p class="section-desc">Выберите любую модель слева. Можно включить сетку, посмотреть анимацию плавания у рыб и точку LineAttach на удочках</p>
           </div>
         </div>
 
@@ -701,7 +635,7 @@
               </div>
               <div class="viewport-file" id="vp-slug">fish_perch.glb</div>
               <canvas id="three-canvas"></canvas>
-              <div class="viewport-hint">Вращение — ЛКМ · масштаб — колесо · сдвиг — ПКМ</div>
+              <div class="viewport-hint">ЛКМ: вращать · Колесо: масштаб · ПКМ: сдвинуть</div>
             </div>
 
             <div class="inspector-stats">
@@ -722,8 +656,8 @@
                 <div class="stat-val" id="st-dims">0.40 м</div>
               </div>
               <div>
-                <div class="stat-label">Форматы</div>
-                <div class="stat-val">FBX · .blend · GLB</div>
+                <div class="stat-label">Файлы</div>
+                <div class="stat-val">FBX, .blend, GLB</div>
               </div>
             </div>
           </div>
@@ -731,13 +665,12 @@
       </div>
     </section>
 
-    <!-- Open Technical Ledger -->
     <section id="specs" class="section section-divider">
       <div class="container">
         <div class="section-head">
           <div>
-            <h2 class="section-title">Техническая спецификация</h2>
-            <p class="section-desc">Фактические замеры после повторного импорта всех восьми FBX 7400</p>
+            <h2 class="section-title">Технические параметры</h2>
+            <p class="section-desc">Все модели проверены после экспорта в FBX: масштаб 1:1 м, без лишних материалов и пустых вершин</p>
           </div>
         </div>
 
@@ -745,7 +678,7 @@
           <table class="spec-table">
             <thead>
               <tr>
-                <th>Ассет</th>
+                <th>Модель</th>
                 <th>Файл</th>
                 <th class="num">Треугольники</th>
                 <th class="num">Лимит</th>
@@ -758,10 +691,10 @@
           <div class="palette-block">
             <img class="palette-img" src="assets/fishing_palette_1024.png" alt="Общая палитра 1024x1024 PNG на 56 цветов" />
             <ul class="notes-list">
-              <li>Один атлас fishing_palette_1024.png и один URP-материал на весь пак</li>
-              <li>Масштаб 1 unit = 1 м, применённые трансформации (scale 1, rotation 0)</li>
-              <li>Все плавники замкнутые и объёмные — без проблем backface culling в Unity</li>
-              <li>У рыб по 5 связанных костей и 0 непривязанных вершин; у удочек — Empty LineAttach</li>
+              <li>Одна текстура fishing_palette_1024.png и один материал под Unity URP на весь набор</li>
+              <li>Масштаб 1 unit = 1 м, трансформации применены (scale 1, rotation 0)</li>
+              <li>Плавники сделаны объемными, поэтому не пропадают с обратной стороны в Unity</li>
+              <li>У рыб по 5 костей без непривязанных вершин, на кончике удочек стоит Empty LineAttach</li>
             </ul>
           </div>
         </div>
@@ -771,8 +704,8 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <span>Bockrich · Stylized low-poly ассеты</span>
-      <span class="footer-mono">Unity 6 URP · WebGL · Blender 5.3</span>
+      <span>Bockrich · Low-poly модели для игр</span>
+      <span class="footer-mono">Unity 6 URP · WebGL · Blender</span>
     </div>
   </footer>
 
@@ -796,14 +729,14 @@
     import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
     const ASSETS = [
-      { slug: 'fish_perch',     group: 'fish',   name: 'Окунь',               limit: 1500, rigLabel: '5 костей · Anim_Swim', hasAnim: true },
-      { slug: 'fish_pike',      group: 'fish',   name: 'Щука',                limit: 1500, rigLabel: '5 костей · Anim_Swim', hasAnim: true },
-      { slug: 'fish_carp',      group: 'fish',   name: 'Карп',                limit: 1500, rigLabel: '5 костей · Anim_Swim', hasAnim: true },
-      { slug: 'rod_bamboo',     group: 'rods',   name: 'Бамбуковая удочка',   limit: 800,  rigLabel: 'Empty LineAttach',     hasAnim: false, hasLineAttach: true },
-      { slug: 'rod_spinning',   group: 'rods',   name: 'Спиннинг с катушкой', limit: 800,  rigLabel: 'Empty LineAttach',     hasAnim: false, hasLineAttach: true },
-      { slug: 'tackle_float',   group: 'tackle', name: 'Поплавок',            limit: 300,  rigLabel: 'Статика',              hasAnim: false },
-      { slug: 'tackle_wobbler', group: 'tackle', name: 'Воблер-кренк',        limit: 300,  rigLabel: 'Статика · лопасть',    hasAnim: false },
-      { slug: 'tackle_spoon',   group: 'tackle', name: 'Блесна-колебалка',    limit: 300,  rigLabel: 'Статика · S-профиль',  hasAnim: false },
+      { slug: 'fish_perch',     group: 'fish',   name: 'Окунь',               limit: 1500, rigLabel: '5 костей, Anim_Swim', hasAnim: true },
+      { slug: 'fish_pike',      group: 'fish',   name: 'Щука',                limit: 1500, rigLabel: '5 костей, Anim_Swim', hasAnim: true },
+      { slug: 'fish_carp',      group: 'fish',   name: 'Карп',                limit: 1500, rigLabel: '5 костей, Anim_Swim', hasAnim: true },
+      { slug: 'rod_bamboo',     group: 'rods',   name: 'Бамбуковая удочка',   limit: 800,  rigLabel: 'Empty LineAttach',    hasAnim: false, hasLineAttach: true },
+      { slug: 'rod_spinning',   group: 'rods',   name: 'Спиннинг с катушкой', limit: 800,  rigLabel: 'Empty LineAttach',    hasAnim: false, hasLineAttach: true },
+      { slug: 'tackle_float',   group: 'tackle', name: 'Поплавок',            limit: 300,  rigLabel: 'Статика',             hasAnim: false },
+      { slug: 'tackle_wobbler', group: 'tackle', name: 'Воблер-кренк',        limit: 300,  rigLabel: 'Статика, лопасть',    hasAnim: false },
+      { slug: 'tackle_spoon',   group: 'tackle', name: 'Блесна-колебалка',    limit: 300,  rigLabel: 'Статика, S-профиль',  hasAnim: false },
     ];
 
     const packData = window.PACK_DATA || { stats: {}, modelsBase64: {} };
@@ -812,7 +745,7 @@
     const allTris = ASSETS.map((a) => getStat(a.slug).tris).filter(Boolean);
     if (allTris.length) {
       document.getElementById('hero-signature').textContent =
-        `${ASSETS.length} моделей · ${Math.min(...allTris)}–${Math.max(...allTris)} tris · 1 материал URP · FBX / .blend / GLB`;
+        `${ASSETS.length} моделей · ${Math.min(...allTris)}-${Math.max(...allTris)} tris · 1 материал URP · FBX, .blend, GLB`;
     }
 
     const containers = {
@@ -832,7 +765,7 @@
       btn.type = 'button';
       btn.className = 'asset-row' + (asset.slug === currentSlug ? ' is-active' : '');
       btn.dataset.slug = asset.slug;
-      btn.innerHTML = `<span>${asset.name}</span><span class="asset-tris">${st.tris || '—'}</span>`;
+      btn.innerHTML = `<span>${asset.name}</span><span class="asset-tris">${st.tris || '-'}</span>`;
       btn.addEventListener('click', () => selectAsset(asset.slug));
       containers[asset.group].appendChild(btn);
 
@@ -840,14 +773,13 @@
       tr.innerHTML = `
         <td>${asset.name}</td>
         <td style="font-family:var(--font-mono);font-size:13px;">${asset.slug}.fbx</td>
-        <td class="num ok-num">${st.tris || '—'}</td>
+        <td class="num ok-num">${st.tris || '-'}</td>
         <td class="num">${asset.limit}</td>
         <td class="num">${asset.rigLabel}</td>
       `;
       tbody.appendChild(tr);
     });
 
-    // Lightbox
     const lb = document.getElementById('lightbox');
     const lbImg = document.getElementById('lightbox-img');
     document.querySelectorAll('[data-lightbox]').forEach((el) => {
@@ -861,7 +793,6 @@
     lb.addEventListener('click', () => lb.classList.remove('is-open'));
     window.addEventListener('keydown', (e) => { if (e.key === 'Escape') lb.classList.remove('is-open'); });
 
-    // Three.js Warm Daylight Studio
     const canvas = document.getElementById('three-canvas');
     const wrap = canvas.parentElement;
     let renderer, scene, camera, controls, mixer, activeGroup, lineMarker;
